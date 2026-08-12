@@ -49,10 +49,8 @@ resource appInsights 'Microsoft.Insights/components@2020-02-02' = {
 
 // ---------------------------------------------------------------------------
 // Azure SQL (target of the DB2 -> Azure SQL migration)
-// Conditional: MCAPS/sandbox deny policies block SQL-auth public servers, so
-// this is off by default. Enable in a compliant or customer subscription with
-// DEPLOY_AZURE_SQL=true; the app then reads AZURE_SQL_CONNECTIONSTRING with no
-// code change.
+// Optional so deployments can use a new database or an existing connection
+// through AZURE_SQL_CONNECTIONSTRING without changing application code.
 // ---------------------------------------------------------------------------
 resource sqlServer 'Microsoft.Sql/servers@2023-08-01-preview' = if (deployAzureSql) {
   name: sqlServerName
@@ -140,7 +138,7 @@ resource web 'Microsoft.Web/sites@2023-12-01' = {
 
 // ---------------------------------------------------------------------------
 // Function App (Azure Functions, Flex Consumption) = nightly reorder batch.
-// Uses managed identity for storage (MCAPS policy disables storage shared keys).
+// Uses managed identity for storage instead of storage account keys.
 // ---------------------------------------------------------------------------
 resource storage 'Microsoft.Storage/storageAccounts@2023-01-01' = {
   name: storageName

@@ -1,8 +1,7 @@
 ------------------------------------------------------------------------
 -- DB2 for z/OS  -  PLANT STORES SCHEMA (LEGACY SOURCE OF TRUTH)
 -- These are the original DB2 DDL definitions used by STOREOPS.cbl.
--- The modernized app maps these to Azure SQL Hyperscale (already
--- migrated by the customer's data track).  Kept here for reference so
+-- The modernized app maps these definitions to Azure SQL. Kept here so
 -- the target SQLAlchemy models stay faithful to the mainframe schema.
 ------------------------------------------------------------------------
 

@@ -6,21 +6,9 @@ driven by a CLI that **embeds the GitHub Copilot CLI**, follows **Test-Driven
 Development**, swaps **DB2 → Azure SQL**, and **deploys to Azure** (Web App +
 Function App).
 
-> Data track note: the customer already migrated **DB2 → Azure SQL Hyperscale**.
-> This track shows the **application** modernization and reuses that Azure SQL
-> connection string with zero code change.
-
-## Live deployment (this environment)
-
-| Surface | URL |
-| --- | --- |
-| Web App (FastAPI API + Vue SPA) | https://web-k73qi6jw4hyqi.azurewebsites.net |
-| API docs (Swagger) | https://web-k73qi6jw4hyqi.azurewebsites.net/docs |
-| Function App (on-demand reorder batch) | https://func-k73qi6jw4hyqi.azurewebsites.net/api/run-reorder-report |
-
-Resource group `rg-storeops-dev` (Central US). The Function App runs on **Flex
-Consumption with a managed identity** (storage shared-key auth is disabled by
-policy). The web app runs on the **Free (F1)** Linux plan.
+The sample keeps database configuration external to the application. It can use
+an existing Azure SQL database through an application setting, or SQLite for
+local development and automated tests, without changing application code.
 
 ## What's in the box
 
@@ -171,8 +159,8 @@ npm run dev
 
 1. `DATABASE_URL` (full SQLAlchemy URL) — used by CI/tests.
 2. `AZURE_SQL_CONNECTIONSTRING` (ODBC) — **the swap**; used in Azure. Set this
-   app setting to the customer's Azure SQL Hyperscale connection string and the
-   app targets Azure SQL with **no code change**.
+   app setting to an Azure SQL connection string and the app targets Azure SQL
+   with **no code change**.
 3. Local SQLite fallback — so everything runs with zero infrastructure.
 
 Provision a demo Azure SQL server with the infra by setting `DEPLOY_AZURE_SQL=true`

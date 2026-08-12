@@ -3,8 +3,7 @@
 Priority:
   1. DATABASE_URL (a full SQLAlchemy URL) - used by CI/tests.
   2. AZURE_SQL_CONNECTIONSTRING (an ODBC connection string) - used in Azure.
-     This REPLACES the legacy DB2 connection; the customer already migrated
-     DB2 -> Azure SQL Hyperscale.
+         This replaces the legacy DB2 connection when Azure SQL is configured.
   3. Local SQLite fallback so the app and tests run with zero infrastructure.
 """
 

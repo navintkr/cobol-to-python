@@ -16,7 +16,7 @@ param sqlAdminLogin string = 'storeadmin'
 @description('Azure SQL administrator password.')
 param sqlAdminPassword string
 
-@description('Provision an Azure SQL server + database. Off by default for policy-restricted (e.g. MCAPS sandbox) subscriptions.')
+@description('Provision an optional Azure SQL server and database. Off by default so an existing database can be used.')
 param deployAzureSql bool = false
 
 var tags = { 'azd-env-name': environmentName }
