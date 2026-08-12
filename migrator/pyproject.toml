@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cobol-migrator"
+version = "0.1.0"
+description = "Copilot-powered CLI that migrates legacy COBOL/DB2 to Python FastAPI + Vue using TDD, then deploys to Azure."
+readme = { file = "README.md", content-type = "text/markdown" }
+requires-python = ">=3.10"
+authors = [{ name = "Naveen Krishnan" }]
+keywords = [
+	"cobol",
+	"github-copilot",
+	"mainframe-modernization",
+	"python",
+	"tdd",
+]
+classifiers = [
+	"Development Status :: 3 - Alpha",
+	"Environment :: Console",
+	"Intended Audience :: Developers",
+	"Operating System :: OS Independent",
+	"Programming Language :: Python :: 3",
+	"Programming Language :: Python :: 3 :: Only",
+	"Programming Language :: Python :: 3.10",
+	"Programming Language :: Python :: 3.11",
+	"Programming Language :: Python :: 3.12",
+	"Topic :: Software Development :: Code Generators",
+	"Topic :: Software Development :: Testing",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/navintkr/cobol-to-python"
+Documentation = "https://github.com/navintkr/cobol-to-python#readme"
+Issues = "https://github.com/navintkr/cobol-to-python/issues"
+Repository = "https://github.com/navintkr/cobol-to-python.git"
+
+[project.scripts]
+cobol-migrate = "cobol_migrator.cli:main"
+
+[tool.setuptools]
+packages = ["cobol_migrator"]

@@ -1,0 +1,35 @@
+# Azure Developer CLI (azd) manifest for the modernized Plant Stores app.
+# Two Azure compute resources, matching the demo goal:
+#   * web app      -> App Service (FastAPI API + built Vue SPA)
+#   * function app -> Azure Functions (nightly re-order batch, from COBOL)
+name: cobol-py-storeops
+metadata:
+  template: cobol-py-storeops@0.1.0
+
+infra:
+  provider: bicep
+  path: infra
+
+services:
+  api:
+    project: ./app/backend
+    language: python
+    host: appservice
+    hooks:
+      # Build the Vue SPA into app/backend/app/static before packaging so the
+      # API and UI ship as a single web app.
+      prepackage:
+        windows:
+          shell: pwsh
+          run: Push-Location ../frontend; npm install; npm run build; Pop-Location
+          interactive: false
+          continueOnError: false
+        posix:
+          shell: sh
+          run: cd ../frontend && npm install && npm run build
+          interactive: false
+          continueOnError: false
+  func:
+    project: ./app/functions
+    language: python
+    host: function

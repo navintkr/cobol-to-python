@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+.coverage
+build/
+dist/
+*.db
+test_storeops.db
+storeops.db
+
+# Editor-local settings
+.vscode/
+
+# Node / Vue build
+node_modules/
+app/backend/app/static/
+
+# Azure Developer CLI
+.azure/
+
+# Bicep build output
+infra/main.json
+
+# Functions local settings (secrets)
+app/functions/local.settings.json
